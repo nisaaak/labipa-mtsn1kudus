@@ -1,6 +1,9 @@
+import { useState } from "react"
 import { Link } from "react-router-dom"
+import { ChevronDown } from "lucide-react"
 
 const Footer = () => {
+    const [creditsVisible, setCreditsVisible] = useState(false)
     const icons = [
         {
             name: "time and date icons",
@@ -34,16 +37,23 @@ const Footer = () => {
                 <span className='text-center'>Lab IPA | MTsN 1 Kudus | Prambatan Kidul, Kaliwungu, Kudus | (0291) 431777</span>
                 <div className="h-0.5 bg-gray-300 w-full"></div>
                 <div className="flex flex-col">
-                    <div className="font-semibold">Credits & Attribution</div>
-                    <div className="text-sm font-semibold">Icons used in this website:</div>
-                    <div className="flex flex-col gap-2 mt-3">
-                        {icons.map((item, i) => (
-                            <Link to={item.url} key={i} className="flex flex-col">
-                                <div className="text-sm">{item.name}</div>
-                                <div className="text-xs">{item.author}</div>
-                            </Link>
-                        ))}
+                    <div className="flex gap-2 items-center">
+                        <div className="font-semibold">Credits & Attribution</div>
+                        <ChevronDown size={20} onClick={() => { setCreditsVisible(!creditsVisible) }} className="dark:text-gray-200 text-gray-500" />
                     </div>
+                    {creditsVisible && (
+                        <div className="flex flex-col">
+                            <div className="text-sm font-semibold">Icons used in this website:</div>
+                            <div className="flex flex-col gap-2 mt-3">
+                                {icons.map((item, i) => (
+                                    <Link to={item.url} key={i} className="flex flex-col">
+                                        <div className="text-sm">{item.name}</div>
+                                        <div className="text-xs">{item.author}</div>
+                                    </Link>
+                                ))}
+                            </div>
+                        </div>
+                    )}
                 </div>
             </div>
 

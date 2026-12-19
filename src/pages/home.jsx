@@ -5,7 +5,7 @@ import struktur from '../assets/struktur.png'
 import tataTertib from '../assets/tataTertib.png'
 import sop from '../assets/sop.png'
 import picture from '../assets/picture.png'
-import { Astroid, Search, List, LayoutGrid, Pin } from "lucide-react"
+import { Astroid, Search, List, LayoutGrid, Pin, CircleQuestionMark } from "lucide-react"
 import ImageSlider from "../components/imageSlider"
 import { Link } from "react-router-dom"
 import { useTheme } from "../context/themeContext"
@@ -37,6 +37,13 @@ const HomePage = () => {
     const [filter, setFilter] = useState('');
     const [search, setSearch] = useState("");
     const [layout, setLayout] = useState('List')
+
+    const [infoInven, setInfoInven] = useState(false)
+    const [infoLKPD, setInfoLKPD] = useState(false)
+    const [infoLab, setInfoLab] = useState(false)
+    const [infoLabV, setInfoLabV] = useState(false)
+    const [infoJadwal, setInfoJadwal] = useState(false)
+    const [infoGaleri, setInfoGaleri] = useState(false)
 
     useEffect(() => {
         const fetchData = async () => {
@@ -144,11 +151,17 @@ const HomePage = () => {
             </div>
 
             <div className="bg-gray-100 dark:bg-gray-700 p-1 rounded-tr-4xl">
-                <div className="flex flex-col bg-gray-100 dark:bg-gray-700 p-4 rounded-tr-4xl gap-3 border-dashed border-2 border-gray-300 dark:border-gray-500">
-                    <div className="flex items-center">
+                <div className="flex flex-col bg-gray-100 dark:bg-gray-700 p-4 rounded-tr-4xl gap-2 border-dashed border-2 border-gray-300 dark:border-gray-500">
+                    <div className="flex items-center gap-1">
                         <Astroid size={20} className="dark:text-amber-200 text-amber-500" />
                         <span className="text-xl font-semibold">Inventaris</span>
+                        <CircleQuestionMark size={15} onClick={() => { setInfoInven(!infoInven) }} className="dark:text-gray-200 text-gray-500" />
                     </div>
+                    {infoInven && (
+                        <div className="text-xs dark:text-amber-200 text-amber-600 px-1 border-l-4">
+                            Informasi alat, bahan, dan perlengkapan laboratorium beserta fungsi, jumlah, dan kondisinya.
+                        </div>
+                    )}
                     <div className="flex flex-col">
                         <div className="flex items-center gap-1">
                             <input
@@ -305,7 +318,7 @@ const HomePage = () => {
                         </div>
                     </div>
                     <div className="flex sm:hidden justify-between">
-                        <div className="text-sm">
+                        <div className="text-sm dark:text-amber-200 text-amber-600">
                             Tampilan
                         </div>
                         <div className="flex items-center">
@@ -423,11 +436,17 @@ const HomePage = () => {
             </div>
 
             <div className="bg-gray-100 dark:bg-gray-700 p-1 rounded-tr-4xl">
-                <div className="flex flex-col bg-gray-100 dark:bg-gray-700 p-4 rounded-tr-4xl gap-3 border-dashed border-2 border-gray-300 dark:border-gray-500">
-                    <div className="flex items-center">
+                <div className="flex flex-col bg-gray-100 dark:bg-gray-700 p-4 rounded-tr-4xl gap-2 border-dashed border-2 border-gray-300 dark:border-gray-500">
+                    <div className="flex items-center gap-1">
                         <Astroid size={20} className="dark:text-amber-200 text-amber-500" />
                         <span className="text-xl font-semibold">LKPD</span>
+                        <CircleQuestionMark size={15} onClick={() => { setInfoLKPD(!infoLKPD) }} className="dark:text-gray-200 text-gray-500" />
                     </div>
+                    {infoLKPD && (
+                        <div className="text-xs dark:text-amber-200 text-amber-600 px-1 border-l-4">
+                            Lembar Kerja Peserta Didik sebagai panduan pelaksanaan kegiatan praktikum IPA.
+                        </div>
+                    )}
                     <div className="grid grid-cols sm:grid-cols-4 gap-5 max-h-[500px] overflow-auto">
                         {dataLKPD.map((item, i) => (
                             <a key={i} href={item.link} className="flex rounded-md bg-white dark:bg-zinc-800 hover:bg-amber-50 dark:hover:bg-gray-500 p-1 gap-2 shadow-md items-center">
@@ -449,30 +468,36 @@ const HomePage = () => {
             </div>
 
             <div className="bg-gray-100 dark:bg-gray-700 p-1 rounded-tr-4xl">
-                <div className="flex flex-col bg-gray-100 dark:bg-gray-700 p-4 rounded-tr-4xl gap-3 border-dashed border-2 border-gray-300 dark:border-gray-500">
-                    <div className="flex items-center">
+                <div className="flex flex-col bg-gray-100 dark:bg-gray-700 p-4 rounded-tr-4xl gap-2 border-dashed border-2 border-gray-300 dark:border-gray-500">
+                    <div className="flex items-center gap-1">
                         <Astroid size={20} className="dark:text-amber-200 text-amber-500" />
                         <span className="text-xl font-semibold">Informasi Lab IPA</span>
+                        <CircleQuestionMark size={15} onClick={() => { setInfoLab(!infoLab) }} className="dark:text-gray-200 text-gray-500" />
                     </div>
+                    {infoLab && (
+                        <div className="text-xs dark:text-amber-200 text-amber-600 px-1 border-l-4">
+                            Informasi umum, tata tertib, SOP, dan berbagai ketentuan terkait penggunaan laboratorium IPA.
+                        </div>
+                    )}
                     <div className="grid grid-cols-3 sm:grid-cols-5 gap-5">
                         <Link to="/jadwal" className="flex flex-col items-center gap-2">
-                            <img src={jadwal} className="w-10 sm:w-25 h-auto flex-1 contrast-80" alt="" />
+                            <img src={jadwal} className="w-10 sm:w-25 h-auto flex-1" alt="" />
                             <span className="text-gray-500 dark:text-gray-300 text-sm text-center flex-1">Jadwal Praktikum</span>
                         </Link>
                         <Link to="/tataTertib" className="flex flex-col items-center gap-2">
-                            <img src={tataTertib} className="w-10 sm:w-25 h-auto flex-1 contrast-80" alt="" />
+                            <img src={tataTertib} className="w-10 sm:w-25 h-auto flex-1" alt="" />
                             <span className="text-gray-500 dark:text-gray-300 text-sm text-center flex-1">Tata Tertib</span>
                         </Link>
                         <Link to="/sop" className="flex flex-col items-center gap-2">
-                            <img src={sop} className="w-10 sm:w-25 h-auto flex-1 contrast-80" alt="" />
+                            <img src={sop} className="w-10 sm:w-25 h-auto flex-1" alt="" />
                             <span className="text-gray-500 dark:text-gray-300 text-sm text-center flex-1">SOP</span>
                         </Link>
                         <Link to="/strukturOrganisasi" className="flex flex-col items-center gap-2">
-                            <img src={struktur} className="w-10 sm:w-25 h-auto flex-1 contrast-80" alt="" />
+                            <img src={struktur} className="w-10 sm:w-25 h-auto flex-1" alt="" />
                             <span className="text-gray-500 dark:text-gray-300 text-sm text-center flex-1">Struktur Organisasi</span>
                         </Link>
                         <Link to="/dokumentasi" className="flex flex-col items-center gap-2">
-                            <img src={picture} className="w-10 sm:w-25 h-auto flex-1 contrast-80" alt="" />
+                            <img src={picture} className="w-10 sm:w-25 h-auto flex-1" alt="" />
                             <span className="text-gray-500 dark:text-gray-300 text-sm text-center flex-1">Dokumentasi Praktikum</span>
                         </Link>
                     </div>
@@ -480,11 +505,17 @@ const HomePage = () => {
             </div>
 
             <div className="bg-gray-100 dark:bg-gray-700 p-1 rounded-tr-4xl">
-                <div className="flex flex-col bg-gray-100 dark:bg-gray-700 p-4 rounded-tr-4xl gap-3 border-dashed border-2 border-gray-300 dark:border-gray-500">
-                    <div className="flex items-center">
+                <div className="flex flex-col bg-gray-100 dark:bg-gray-700 p-4 rounded-tr-4xl gap-2 border-dashed border-2 border-gray-300 dark:border-gray-500">
+                    <div className="flex items-center gap-1">
                         <Astroid size={20} className="dark:text-amber-200 text-amber-500" />
                         <span className="text-xl font-semibold">Lab Virtual</span>
+                        <CircleQuestionMark size={15} onClick={() => { setInfoLabV(!infoLabV) }} className="dark:text-gray-200 text-gray-500" />
                     </div>
+                    {infoLabV && (
+                        <div className="text-xs dark:text-amber-200 text-amber-600 px-1 border-l-4">
+                            Simulasi eksperimen IPA interaktif untuk mendukung pemahaman konsep dan kegiatan pembelajaran.
+                        </div>
+                    )}
                     <div className="grid grid-cols sm:grid-cols-4 gap-5 max-h-[500px] overflow-auto">
                         {dataLabV.map((item, i) => (
                             <a key={i} href={item.link} className="flex rounded-md bg-white dark:bg-zinc-800 hover:bg-amber-50 dark:hover:bg-gray-500 p-1 gap-2 shadow-md items-center">
@@ -510,11 +541,17 @@ const HomePage = () => {
             </div>
 
             <div className="bg-gray-100 dark:bg-gray-700 p-1 rounded-tr-4xl">
-                <div className="flex flex-col bg-gray-100 dark:bg-gray-700 p-4 rounded-tr-4xl gap-3 border-dashed border-2 border-gray-300 dark:border-gray-500">
-                    <div className="flex items-center">
+                <div className="flex flex-col bg-gray-100 dark:bg-gray-700 p-4 rounded-tr-4xl gap-2 border-dashed border-2 border-gray-300 dark:border-gray-500">
+                    <div className="flex items-center gap-1">
                         <Astroid size={20} className="dark:text-amber-200 text-amber-500" />
-                        <span className="text-xl font-semibold">Jadwal Penggunaan Lab IPA</span>
+                        <span className="text-xl font-semibold">Jadwal Penggunaan Lab</span>
+                        <CircleQuestionMark size={15} onClick={() => { setInfoJadwal(!infoJadwal) }} className="dark:text-gray-200 text-gray-500" />
                     </div>
+                    {infoJadwal && (
+                        <div className="text-xs dark:text-amber-200 text-amber-600 px-1 border-l-4">
+                            Menampilkan jadwal penggunaan laboratorium IPA untuk mendukung koordinasi dan kelancaran kegiatan praktikum.
+                        </div>
+                    )}
                     <div className="sm:hidden flex flex-col gap-2">
                         <FullCalendar
                             plugins={[dayGridPlugin, themePlugin, interactionPlugin]}
@@ -589,11 +626,17 @@ const HomePage = () => {
             </div>
 
             <div className="bg-gray-100 dark:bg-gray-700 p-1 rounded-tr-4xl">
-                <div className="flex flex-col bg-gray-100 dark:bg-gray-700 p-4 rounded-tr-4xl gap-3 border-dashed border-2 border-gray-300 dark:border-gray-500">
-                    <div className="flex items-center">
+                <div className="flex flex-col bg-gray-100 dark:bg-gray-700 p-4 rounded-tr-4xl gap-2 border-dashed border-2 border-gray-300 dark:border-gray-500">
+                    <div className="flex items-center gap-1">
                         <Astroid size={20} className="dark:text-amber-200 text-amber-500" />
                         <span className="text-xl font-semibold">Galeri</span>
+                        <CircleQuestionMark size={15} onClick={() => { setInfoGaleri(!infoGaleri) }} className="dark:text-gray-200 text-gray-500" />
                     </div>
+                    {infoGaleri && (
+                        <div className="text-xs dark:text-amber-200 text-amber-600 px-1 border-l-4">
+                            Mendokumentasikan fasilitas dan ruangan Lab IPA.
+                        </div>
+                    )}
                     <ImageSlider images={JSON.parse(dataHome[0].galeri)} containerClassName="w-full h-auto" />
                 </div>
             </div>
